@@ -1,0 +1,10 @@
+{
+  "name": "gwanggu-restaurant",
+  "private": true,
+  "description": "광주광역시 서구 음식점 (React 앱은 app 폴더)",
+  "scripts": {
+    "dev": "npm run dev --prefix app",
+    "build": "npm run build --prefix app",
+    "preview": "npm run preview --prefix app"
+  }
+}

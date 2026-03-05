@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>광주광역시 서구 음식점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --accent: #e8b86d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .api-key-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .api-key-section label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .api-key-section input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .api-key-section input::placeholder {
+      color: var(--muted);
+    }
+
+    .api-key-section .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .btn-fetch {
+      display: block;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-fetch:hover {
+      opacity: 0.95;
+    }
+
+    .btn-fetch:active {
+      transform: scale(0.98);
+    }
+
+    .btn-fetch:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .msg-error {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #f85149;
+    }
+
+    .msg-loading {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .help-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .help-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .help-box ul {
+      margin: 0.5rem 0 0 1.25rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .list-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .list-header .count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .restaurant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .restaurant-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .restaurant-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .restaurant-card .name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .restaurant-card .category {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .restaurant-card .address,
+    .restaurant-card .address-jibun,
+    .restaurant-card .meta {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .restaurant-card .address-jibun,
+    .restaurant-card .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .restaurant-card .meta {
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>광주광역시 서구 음식점</h1>
+      <p>공공데이터 기준 음식점 현황 (10건)</p>
+    </header>
+
+    <section class="api-key-section">
+      <label for="apiKey">일반인증키 (공공데이터 API)</label>
+      <input type="password" id="apiKey" placeholder="인증키를 입력한 뒤 아래 버튼으로 API 데이터를 불러오세요 (저장됨)" autocomplete="off">
+      <button type="button" id="btnFetchApi" class="btn-fetch">API로 목록 불러오기</button>
+      <p class="hint">※ 프로그램 시작 시 저장된 인증키를 불러옵니다. 변경 시 자동 저장됩니다.</p>
+      <label style="display:flex; align-items:center; gap:0.5rem; margin-top:0.75rem; font-size:0.85rem; color:var(--muted);">
+        <input type="checkbox" id="useLocalProxy"> 로컬 프록시 사용 (proxy-server.js 실행 후)
+      </label>
+      <div id="apiMessageContainer"></div>
+    </section>
+
+    <section class="help-box">
+      <h3>「Failed to fetch」오류 원인과 해결방법</h3>
+      <p><strong>원인</strong></p>
+      <ul>
+        <li>공공데이터 API는 브라우저에서 직접 호출 시 <strong>CORS</strong>로 차단됩니다.</li>
+        <li>외부 CORS 프록시(api.allorigins.win 등)가 불안정하거나 차단되면 <strong>Failed to fetch</strong>가 발생합니다.</li>
+      </ul>
+      <p style="margin-top: 0.75rem;"><strong>해결방법</strong></p>
+      <ul>
+        <li><strong>방법 1:</strong> 아래 「API로 목록 불러오기」를 다시 시도합니다. 여러 프록시를 순서대로 시도하도록 되어 있습니다.</li>
+        <li><strong>방법 2:</strong> 로컬 프록시 서버 사용 — 프로젝트의 <code>proxy-server.js</code>를 실행한 뒤, 페이지에서 「로컬 프록시 사용」을 선택하면 됩니다.</li>
+        <li><strong>방법 3:</strong> 인증키가 있으면 현재 화면의 기본 데이터(CSV 10건)로도 목록을 확인할 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <div class="list-header">
+      <h2>음식점 목록</h2>
+      <span class="count" id="count">총 10개</span>
+    </div>
+
+    <div class="restaurant-list" id="restaurantList"></div>
+
+    <footer>
+      데이터 기준일: 2025-12-15 · 광주광역시 서구 음식점 공공데이터 참고
+    </footer>
+  </div>
+
+  <script>
+    // CSV 참고 데이터 (광주광역시 서구_음식점_20251215.csv 상위 10건)
+    const RESTAURANT_DATA = [
+      { no: 1, category: '일반음식점', name: '길복식당', road: '광주광역시 서구 풍서좌로 457 (벽진동)', jibun: '광주광역시 서구 벽진동 515-15', area: '11.30', date: '2025-12-15' },
+      { no: 2, category: '일반음식점', name: '채가곰탕', road: '광주광역시 서구 상무중앙로 6-22 (치평동)', jibun: '광주광역시 서구 치평동 266-4', area: '14.72', date: '2025-12-15' },
+      { no: 3, category: '일반음식점', name: '지하', road: '광주광역시 서구 천변좌로 154, 209호 (양동)', jibun: '광주광역시 서구 양동 438-209 (1층)', area: '23.03', date: '2025-12-15' },
+      { no: 4, category: '일반음식점', name: '바다의향기', road: '광주광역시 서구 마륵로 118 (치평동,(1층))', jibun: '광주광역시 서구 치평동 1306-11 (1층)', area: '95.45', date: '2025-12-15' },
+      { no: 5, category: '일반음식점', name: '영창', road: '광주광역시 서구 천변좌로 243, 양동복개상가 나동 2층 67호 (양동)', jibun: '광주광역시 서구 양동 441 양동복개상가 2층 나동 67호', area: '62.00', date: '2025-12-15' },
+      { no: 6, category: '일반음식점', name: '진흥', road: '광주광역시 서구 경열로14번길 3-2 (농성동)', jibun: '광주광역시 서구 농성동 641-17', area: '22.20', date: '2025-12-15' },
+      { no: 7, category: '일반음식점', name: '대호', road: '광주광역시 서구 천변좌로 262 (양동)', jibun: '광주광역시 서구 양동 5', area: '19.32', date: '2025-12-15' },
+      { no: 8, category: '일반음식점', name: '수일통닭', road: '광주광역시 서구 천변좌로262번길 1-1 (양동,(일층))', jibun: '광주광역시 서구 양동 5-1 (일층)', area: '72.20', date: '2025-12-15' },
+      { no: 9, category: '일반음식점', name: '1969양동통닭', road: '광주광역시 서구 천변좌로 260-1 (양동,(일층))', jibun: '광주광역시 서구 양동 5-106 (일층)', area: '50.66', date: '2025-12-15' },
+      { no: 10, category: '일반음식점', name: '변사또 꼬치구이', road: '광주광역시 서구 내방로 430-1 (농성동, 삼익아파트상가)', jibun: '광주광역시 서구 농성동 422-3 (1층)', area: '23.99', date: '2025-12-15' }
+    ];
+
+    function renderRestaurants(data) {
+      const listEl = document.getElementById('restaurantList');
+      const countEl = document.getElementById('count');
+      listEl.innerHTML = '';
+      countEl.textContent = '총 ' + data.length + '개';
+
+      data.forEach(function (r) {
+        const card = document.createElement('article');
+        card.className = 'restaurant-card';
+        card.innerHTML =
+          '<div class="name">' + escapeHtml(r.name) + '</div>' +
+          '<div class="category">' + escapeHtml(r.category) + ' · 연번 ' + r.no + '</div>' +
+          '<div class="address">' + escapeHtml(r.road) + '</div>' +
+          '<div class="address-jibun">' + escapeHtml(r.jibun) + '</div>' +
+          '<div class="meta">면적 ' + escapeHtml(r.area) + '㎡ · 기준일 ' + escapeHtml(r.date) + '</div>';
+        listEl.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // API 호출 시 사용할 인증키: 입력란에서 읽음 (프로그램 시작 시 저장된 값 불러옴)
+    var API_KEY_STORAGE = 'gwanggu_api_key';
+    function getApiKey() {
+      return document.getElementById('apiKey').value.trim();
+    }
+    function loadSavedApiKey() {
+      var saved = localStorage.getItem(API_KEY_STORAGE);
+      if (saved) document.getElementById('apiKey').value = saved;
+    }
+    function saveApiKey() {
+      var key = getApiKey();
+      if (key) localStorage.setItem(API_KEY_STORAGE, key);
+    }
+
+    // 광주광역시 서구 음식점 API (ODcloud — 식당api.txt 기준)
+    const API_BASE = 'https://api.odcloud.kr/api/3083730/v1/uddi:6b8d6f79-21df-434b-aca1-d1c4477b3835';
+    // 브라우저 CORS 우회: 외부 프록시 (ODcloud는 직접 호출 먼저 시도)
+    const CORS_PROXY_LIST = [
+      'https://corsproxy.io/?url=',
+      'https://api.allorigins.win/raw?url=',
+      'https://api.cors.lol/?url='
+    ];
+    const LOCAL_PROXY_PREFIX = 'http://localhost:8080/proxy?url=';
+    var currentApiPage = 1;
+
+    function getUseLocalProxy() {
+      try {
+        return document.getElementById('useLocalProxy') && document.getElementById('useLocalProxy').checked;
+      } catch (e) { return false; }
+    }
+
+    function buildApiUrlOnly(apiKey, page, perPage) {
+      page = page || 1;
+      perPage = perPage || 10;
+      return API_BASE
+        + '?page=' + page
+        + '&perPage=' + perPage
+        + '&serviceKey=' + encodeURIComponent(apiKey);
+    }
+
+    function buildFetchUrl(apiKey, pageNo, numOfRows) {
+      var apiUrl = buildApiUrlOnly(apiKey, pageNo, numOfRows);
+      if (getUseLocalProxy()) {
+        return LOCAL_PROXY_PREFIX + encodeURIComponent(apiUrl);
+      }
+      return apiUrl;
+    }
+
+    function showMessage(text, isError) {
+      var container = document.getElementById('apiMessageContainer');
+      var msg = document.getElementById('apiMessage');
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.id = 'apiMessage';
+        container.appendChild(msg);
+      }
+      msg.textContent = text;
+      msg.className = isError ? 'msg-error' : 'msg-loading';
+    }
+
+    function clearMessage() {
+      var msg = document.getElementById('apiMessage');
+      if (msg) msg.remove();
+    }
+
+    function fetchRestaurantsFromAPI() {
+      var apiKey = getApiKey();
+      if (!apiKey) {
+        showMessage('일반인증키를 입력해 주세요.', true);
+        return;
+      }
+
+      var btn = document.getElementById('btnFetchApi');
+      btn.disabled = true;
+      showMessage('API 조회 중…', false);
+      renderRestaurants([]);
+
+      var apiUrl = buildApiUrlOnly(apiKey, currentApiPage, 10);
+
+      function doFetch(url, useHeader) {
+        var opts = { method: 'GET' };
+        if (useHeader && apiKey) {
+          opts.headers = { 'Authorization': apiKey };
+        }
+        return fetch(url, opts).then(function (res) { return res.text(); });
+      }
+
+      function tryDirectThenProxies() {
+        return doFetch(apiUrl).then(
+          function (text) {
+            var t = (text || '').trim();
+            if (t === 'Forbidden' || t === 'Unauthorized' || t.indexOf('{') !== 0) return Promise.reject(new Error('직접 호출 실패'));
+            return text;
+          },
+          function () {
+            var i = 0;
+            function next() {
+              if (i >= CORS_PROXY_LIST.length) {
+                return Promise.reject(new Error('모든 CORS 프록시 시도 실패. 로컬 프록시(proxy-server.js) 사용을 권장합니다.'));
+              }
+              var proxyUrl = CORS_PROXY_LIST[i] + encodeURIComponent(apiUrl);
+              return doFetch(proxyUrl).then(function (text) { return text; }, function (err) {
+                i += 1;
+                return next();
+              });
+            }
+            return next();
+          }
+        );
+      }
+
+      var fetchPromise = getUseLocalProxy()
+        ? doFetch(LOCAL_PROXY_PREFIX + encodeURIComponent(apiUrl))
+        : tryDirectThenProxies();
+
+      fetchPromise
+        .then(function (text) {
+          clearMessage();
+          btn.disabled = false;
+          // Forbidden 등 비정상 응답이면 JSON 파싱하지 않음
+          var trimmed = (text || '').trim();
+          if (trimmed === 'Forbidden' || trimmed.indexOf('<!') === 0 || trimmed.indexOf('<?') === 0) {
+            showMessage('서버가 Forbidden을 반환했습니다. API_BASE·인증키·공공데이터포털 활용신청을 확인하거나, 로컬 프록시(proxy-server.js)를 사용해 보세요.', true);
+            return;
+          }
+          var data;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            showMessage('API 응답이 JSON이 아닙니다: ' + (trimmed.substring(0, 80)) + (trimmed.length > 80 ? '…' : ''), true);
+            return;
+          }
+          // ODcloud 응답: { data: [ { 연번, 업종명, 업소명, 소재지도로명주소, 소재지지번주소, 면적, 데이터기준일 }, ... ] }
+          var items = data.data || (data.getFoodKr && data.getFoodKr.item) || (data.response && data.response.body && data.response.body.items) || (data.items) || [];
+          if (!Array.isArray(items)) items = (data.getFoodKr && data.getFoodKr.item && [].concat(data.getFoodKr.item)) || [];
+          if (Array.isArray(items) && items.length > 0) {
+            var list = items.slice(0, 10).map(function (item, i) {
+              return {
+                no: (item.연번 != null ? item.연번 : item.no != null ? item.no : i + 1),
+                category: item.업종명 || item.category || '일반음식점',
+                name: item.업소명 || item.name || '-',
+                road: item['소재지도로명주소'] || item.소재지도로명주소 || item.road || '',
+                jibun: item['소재지지번주소'] || item.소재지지번주소 || item.jibun || '',
+                area: (item.면적 != null ? String(item.면적) : item.area != null ? String(item.area) : ''),
+                date: item.데이터기준일 || item.date || ''
+              };
+            });
+            renderRestaurants(list);
+            var totalCount = data.totalCount != null ? data.totalCount : 0;
+            var totalPages = totalCount > 0 ? Math.ceil(totalCount / 10) : 1;
+            currentApiPage += 1;
+            if (currentApiPage > totalPages) currentApiPage = 1;
+          } else {
+            showMessage('API 응답 형식이 달라 기본 데이터를 표시합니다. API_BASE·응답 매핑을 확인하세요.', true);
+          }
+        })
+        .catch(function (err) {
+          clearMessage();
+          btn.disabled = false;
+          showMessage('API 호출 실패: ' + (err.message || '네트워크 오류'), true);
+        });
+    }
+
+    document.getElementById('btnFetchApi').addEventListener('click', fetchRestaurantsFromAPI);
+    document.getElementById('apiKey').addEventListener('input', saveApiKey);
+    document.getElementById('apiKey').addEventListener('change', saveApiKey);
+
+    loadSavedApiKey();
+    // 초기 목록 렌더링 (기본 데이터)
+    renderRestaurants(RESTAURANT_DATA);
+  </script>
+</body>
+</html>

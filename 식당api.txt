@@ -1,0 +1,84 @@
+개발계정 상세보기
+기본정보
+
+데이터명	광주광역시 서구_음식점 상세설명
+서비스유형	REST	심의여부	
+심의
+일 호출 제한	0
+신청유형	개발계정 | 활용신청	처리상태	승인
+활용기간	2026-03-05 ~
+서비스정보
+
+데이터포맷	JSON+XML
+Base URL	api.odcloud.kr/api
+Swagger URL	https://infuser.odcloud.kr/oas/docs?namespace=3083730/v1
+API 환경 또는 API 호출 조건에 따라 인증키가 적용되는 방식이 다를 수 있습니다.
+포털에서 제공되는 Encoding/Decoding 된 인증키를 적용하면서 구동되는 키를 사용하시기 바랍니다.
+* 향후 포털에서 더 명확한 정보를 제공하기 위해 노력하겠습니다.
+일반 인증키	
+1ecfddef0ddf31b9dd58fbea18f8aaf04359b2f199ca499d6c8aaf2a33a1da29
+활용신청 상세기능정보
+활용 명세
+Open API 명세 확인 가이드
+광주광역시 서구_음식점
+ 1 
+[ Base URL: api.odcloud.kr/api ]
+https://infuser.odcloud.kr/oas/docs?namespace=3083730/v1
+Schemes
+
+https
+인증키 설정
+API 목록
+
+
+GET
+/3083730/v1/uddi:7f0dd851-a28f-4024-a6f0-990487247ee3_202001021410
+광주광역시 서구_음식점_20200102
+
+
+GET
+/3083730/v1/uddi:0fb32eac-ddc6-49d1-92e3-9477779f256b
+광주광역시 서구_음식점_20210902
+
+
+GET
+/3083730/v1/uddi:53b651ca-506c-4207-95f0-c2099ffe41cc
+광주광역시 서구_음식점_20221220
+
+
+GET
+/3083730/v1/uddi:53abe5eb-39fc-4f9b-a077-fb8fa94aba16
+광주광역시 서구_음식점_20231219
+
+
+GET
+/3083730/v1/uddi:23334aed-6188-4b13-8a48-f057540c55a5
+광주광역시 서구_음식점_20241213
+
+
+GET
+/3083730/v1/uddi:6b8d6f79-21df-434b-aca1-d1c4477b3835
+광주광역시 서구_음식점_20251215
+
+
+Models
+uddi:7f0dd851-a28f-4024-a6f0-990487247ee3_202001021410_model
+uddi:7f0dd851-a28f-4024-a6f0-990487247ee3_202001021410_api
+uddi:0fb32eac-ddc6-49d1-92e3-9477779f256b_model
+uddi:0fb32eac-ddc6-49d1-92e3-9477779f256b_api
+uddi:53b651ca-506c-4207-95f0-c2099ffe41cc_model
+uddi:53b651ca-506c-4207-95f0-c2099ffe41cc_api
+uddi:53abe5eb-39fc-4f9b-a077-fb8fa94aba16_model
+uddi:53abe5eb-39fc-4f9b-a077-fb8fa94aba16_api
+uddi:23334aed-6188-4b13-8a48-f057540c55a5_model
+uddi:23334aed-6188-4b13-8a48-f057540c55a5_api
+uddi:6b8d6f79-21df-434b-aca1-d1c4477b3835_model
+uddi:6b8d6f79-21df-434b-aca1-d1c4477b3835_api
+Online validator badge
+활용정보
+
+활용목적	웹 사이트 개발
+활용내용	웹페이지 테스트용
+라이센스표시
+
+이용허락범위	
